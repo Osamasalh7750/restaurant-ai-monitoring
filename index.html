@@ -537,7 +537,7 @@ var SVG={
  phone:'<svg viewBox="0 0 120 80" fill="none" stroke="#94a3b8" stroke-width="3"><rect x="42" y="6" width="36" height="68" rx="7"/><path d="M52 14h16"/></svg>'
 };
 var DEV=[
- {id:'cam',g:'rest',n:['cam1','cam2','cam3'],name:'{{كاميرا شبكية 4MP~~4MP network camera}}',model:'PoE · ONVIF · mic',img:'cam',price:'632.83',unit:'{{ريال للكاميرا~~SAR each}}',src:'{{من مزوّد خدمة · godukkan~~From a service provider · godukkan}}',warn:'{{يجب أن يراجع فني كاميرات أو متجر كاميرات الموديل والسعر قبل اعتمادهما.~~A camera technician or camera shop must review the model and price before they are adopted.}}',text:'{{تبث دفقًا فرعيًا 720p للتحليل الأولي، وتحتفظ بدفق 4MP للقطة التحقق. يعدّ الحساب مطعمًا نموذجيًا بـ 12 كاميرا (فرضية).~~Streams a 720p sub-stream for the first pass and keeps a 4MP stream for the verification photo. The calculation assumes a typical restaurant with 12 cameras.}}'},
+ {id:'cam',g:'rest',n:['cam1','cam2','cam3','cam4','cam5','cam6','out1','out2','out3','out4'],name:'{{كاميرا شبكية 4MP~~4MP network camera}}',model:'PoE · ONVIF · mic',img:'cam',price:'632.83',unit:'{{ريال للكاميرا~~SAR each}}',src:'{{من مزوّد خدمة · godukkan~~From a service provider · godukkan}}',warn:'{{يجب أن يراجع فني كاميرات أو متجر كاميرات الموديل والسعر قبل اعتمادهما.~~A camera technician or camera shop must review the model and price before they are adopted.}}',text:'{{تبث دفقًا فرعيًا 720p للتحليل الأولي، وتحتفظ بدفق 4MP للقطة التحقق. يعدّ الحساب مطعمًا نموذجيًا بـ 12 كاميرا (فرضية).~~Streams a 720p sub-stream for the first pass and keeps a 4MP stream for the verification photo. The calculation assumes a typical restaurant with 12 cameras.}}'},
  {id:'nvr',g:'rest',n:['nvr'],name:'{{مسجّل NVR هيكفجن~~Hikvision NVR}}',model:'DS-7616NXI-K2/16P · 16ch PoE',img:'nvr',price:'1,060',unit:'{{ريال~~SAR}}',src:'{{من مزوّد خدمة · Noon~~From a service provider · Noon}}',warn:'{{الموزّع المعتمد ابتكار: 1,679 ريال.~~Authorised distributor Ibtikar: SAR 1,679.}}',text:'{{يسجّل الفيديو محليًا ويغذّي الكاميرات بالطاقة، ويمرّر الدفق الفرعي إلى Jetson. القرص المقترح WD Purple بسعة 14TB (افتراض الحجم).~~Records video locally, powers the cameras and passes the sub-stream to the Jetson. The suggested disk is a WD Purple 14TB (size is an assumption).}}'},
  {id:'jet',g:'rest',n:['jet'],name:'Jetson Orin Nano Super',model:'NVIDIA · 8GB dev kit',img:'jet',price:'1,496.25',unit:'{{ريال (399 دولارًا)~~SAR ($399)}}',src:'{{من الشركة الأم · NVIDIA~~From the manufacturer · NVIDIA}}',warn:'',text:'{{يحلّل الدفق محليًا، ويؤكد المخالفة بثلاثة إطارات، ويرسل لقطة واحدة فقط، ويحتفظ بالتنبيهات عند انقطاع الإنترنت. الخيار الأكبر Orin NX 16GB مؤجل إلى التطوير.~~Analyses the stream locally, confirms the violation with three frames, sends only one photo and keeps alerts when the internet drops. The larger Orin NX 16GB is deferred to development.}}'},
  {id:'ssd',g:'rest',n:[],name:'{{قرص NVMe بسعة 1TB~~1TB NVMe drive}}',model:'Kingston NV3',img:'ssd',price:'599',unit:'{{ريال~~SAR}}',src:'{{من مزوّد خدمة · Noon~~From a service provider · Noon}}',warn:'',text:'{{تخزين Jetson المحلي للنظام واللقطات والتنبيهات المؤجلة.~~The Jetson\'s local storage for the system, photos and queued alerts.}}'},
@@ -567,12 +567,19 @@ var NODEINFO={
 
 /* ---------- scene model ---------- */
 var NODES={
- cam1:{x:-8.2,z:-2.3,k:'cam',col:'#38bdf8',lab:['كاميرا 1','Cam 1']},
- cam2:{x:-8.2,z:0,k:'cam',col:'#38bdf8',lab:['كاميرا 2','Cam 2']},
- cam3:{x:-8.2,z:2.3,k:'cam',col:'#38bdf8',lab:['كاميرا 3','Cam 3']},
- nvr:{x:-5.6,z:-1,k:'nvr',col:'#475569',lab:['NVR','NVR']},
- jet:{x:-3.6,z:1,k:'jet',col:'#334155',lab:['Jetson','Jetson']},
- rt:{x:-1.8,z:0,k:'rt',col:'#475569',lab:['راوتر','Router']},
+ cam1:{x:-9.2,z:-2.3,k:'cam',col:'#38bdf8',lab:['كاميرا 1','Cam 1']},
+ cam2:{x:-9.2,z:0.2,k:'cam',col:'#38bdf8',lab:['كاميرا 2','Cam 2']},
+ cam3:{x:-9.2,z:2.4,k:'cam',col:'#38bdf8',lab:['كاميرا 3','Cam 3']},
+ cam4:{x:-3.0,z:-3.45,k:'cam',col:'#38bdf8',lab:['كاميرا 4','Cam 4']},
+ cam5:{x:-1.3,z:-2.7,k:'cam',col:'#38bdf8',lab:['كاميرا 5','Cam 5']},
+ cam6:{x:-5.8,z:3.45,k:'cam',col:'#38bdf8',lab:['كاميرا 6','Cam 6']},
+ out1:{x:-10.9,z:0,k:'cam',col:'#22d3ee',lab:['خارجية غرب','Outdoor W']},
+ out2:{x:-5.0,z:-5.0,k:'cam',col:'#22d3ee',lab:['خارجية شمال','Outdoor N']},
+ out3:{x:0.2,z:-4.4,k:'cam',col:'#22d3ee',lab:['خارجية شرق','Outdoor E']},
+ out4:{x:-1.3,z:5.0,k:'cam',col:'#22d3ee',lab:['خارجية المدخل','Outdoor entrance']},
+ nvr:{x:-6.0,z:0,k:'nvr',col:'#475569',lab:['NVR','NVR']},
+ jet:{x:-4.2,z:0,k:'jet',col:'#334155',lab:['Jetson','Jetson']},
+ rt:{x:-2.4,z:0,k:'rt',col:'#475569',lab:['راوتر','Router']},
  oci:{x:2.8,z:0,k:'oci',col:'#0369a1',lab:['OCI جدة','OCI Jeddah']},
  q:{x:2.8,z:-2.4,k:'q',col:'#7c3aed',lab:['Queue','Queue']},
  st:{x:2.8,z:2.4,k:'st',col:'#0e7490',lab:['Storage','Storage']},
@@ -580,6 +587,7 @@ var NODES={
  phone:{x:8.4,z:0,k:'phone',col:'#1e293b',lab:['المالك','Owner']}
 };
 Object.keys(NODES).forEach(function(k){NODES[k].id=k});
+var CAMS=['cam1','cam2','cam3','cam4','cam5','cam6','out1','out2','out3','out4'];
 var PLAT=[
  {x0:-9.6,x1:-1.0,z0:-3.6,z1:3.6,lab:['المطعم (داخل المبنى)','Restaurant (indoors)'],col:C.cyan},
  {x0:1.0,x1:4.6,z0:-3.6,z1:3.6,lab:['Oracle Cloud · جدة','Oracle Cloud · Jeddah'],col:C.violet},
@@ -610,9 +618,9 @@ function P(x,y,z){
   var pitch=mode==='flat'?Math.PI/2:cam.pitch;
   var cp=Math.cos(pitch),sp=Math.sin(pitch);
   var y2=y*cp+z1*sp,d=z1*cp-y*sp;
-  var u=Math.min(W/25,H/11.5)*cam.zoom;
+  var u=Math.min(W/25.5,H/11.5)*cam.zoom;
   var s=mode==='persp'?u*26/(26+d):u;
-  return {x:W/2+x1*s,y:H*0.58-y2*s,d:d,s:s,cp:cp,sp:sp};
+  return {x:W/2+(x1+1.0)*s,y:H*0.58-y2*s,d:d,s:s,cp:cp,sp:sp};
 }
 function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
 function shade(h,f){var c=rgb(h);return 'rgb('+Math.min(255,Math.round(c[0]*f))+','+Math.min(255,Math.round(c[1]*f))+','+Math.min(255,Math.round(c[2]*f))+')'}
@@ -662,7 +670,7 @@ function drawNode(n){
   n.sx=t.x;n.sy=t.y;n.sr=Math.max(28,t.s*0.9);
   if(n.id===sel){ctx.strokeStyle=C.cyan;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(t.x,t.y+16,n.sr*0.8,0,7);ctx.stroke();ctx.setLineDash([])}
   if(n.k==='wa'){var w=P(n.x,1.05,n.z);label('W',w.x,w.y,'#fff',17)}
-  label(tt(n.lab[0],n.lab[1]),t.x,t.y-14,C.tx,12,true);
+  label(tt(n.lab[0],n.lab[1]),t.x,t.y-14,C.tx,n.k==='cam'?10.5:12,true);
   if(n.id==='jet'&&faceOn)label(tt('+ وجه','+ Face'),t.x,t.y-38,C.violet,11,true);
 }
 var imgObj={};Object.keys(IMGS).forEach(function(k){var i=new Image();i.src=IMGS[k];imgObj[k]=i});
@@ -676,7 +684,7 @@ function mkP(role,x,z,route,o){
 var DOOR=[-1.3,3.3];
 var cook1=mkP('cook',-7.2,-2.2,[[-7.4,-2.2,3],[-6.0,-2.3,3],[-4.8,-2.2,2.5]],{shirt:'#e5e7eb'});
 var cook2=mkP('cook',-4.0,-2.2,[[-4.2,-2.3,3],[-5.4,-2.2,3],[-3.4,-2.3,2]],{shirt:'#f1f5f9'});
-var waiter=mkP('waiter',-3.2,-1.9,[[-3.0,-1.9,1.5],[-5.0,1.5,2],[-3.7,2.2,2],[-2.4,1.4,2]],{shirt:'#1e293b',v:1.1});
+var waiter=mkP('waiter',-6.9,-1.8,[[-6.9,-1.8,1.5],[-6.9,1.4,0.5],[-5.0,1.5,2],[-3.7,1.6,2],[-2.4,1.4,2],[-6.9,1.4,0.3]],{shirt:'#1e293b',v:1.1});
 var cust=[
  mkP('cust',-1.4,3.2,[[-5.2,1.6,9],[DOOR[0],DOOR[1],4],[-1.4,3.5,2]],{shirt:'#f59e0b',wait:0}),
  mkP('cust',-1.4,3.2,[[-3.8,2.2,7],[DOOR[0],DOOR[1],6],[-1.4,3.5,3]],{shirt:'#fb7185',wait:2.5}),
@@ -852,7 +860,7 @@ function alertFlow(id){
             setFrames(3,'ok',['مؤكدة بثلاثة إطارات','Confirmed by three frames']);
             log('{{تأكيد: لقطة 4MP واحدة فقط تُرسل (لا فيديو)~~Confirmed: only one 4MP photo is sent (no video)}}',col);
             sendAlert(id,camTxt,['jet','rt','oci','q','wa','phone']);
-            if(!emg&&!A.actor){later(1.2,function(){waiter.go=[-5.2,1.45]});later(5.5,function(){waiter.go=null;tbl.dirty=false})}
+            if(!emg&&!A.actor){later(1.2,function(){waiter.go=[-5.2,1.5]});later(5.5,function(){waiter.go=null;tbl.dirty=false})}
             later(4,function(){setFrames(0,'on');if(A.actor){A.actor.go=null;A.off(A.actor);A.actor.flag=null}});
           });
         }}});
@@ -956,11 +964,12 @@ function draw(){
     }
     var l=P((p.x0+p.x1)/2,0,p.z1+1.2);label(tt(p.lab[0],p.lab[1]),l.x,l.y,p.col,13,true);
   });
+  quad(-7.0,-0.95,-1.6,0.95,0.01,'rgba(56,189,248,.07)',C.cyan,[4,5],1);var tc=P(-4.3,0,-0.95);label(tt('ركن الأجهزة','Equipment corner'),tc.x,tc.y-4,C.cyan,10,false);
   /* restaurant door marker */
   var dm=P(DOOR[0],0.01,3.62);label(tt('الباب','Door'),dm.x,dm.y+14,C.tx2,10,false);
   var a=P(NODES.rt.x,0.05,0),b=P(NODES.oci.x,0.05,0);
   ctx.strokeStyle=net?C.violet:C.rose;ctx.setLineDash([8,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
-  var m=P((NODES.rt.x+NODES.oci.x)/2,0.05,0);label(net?'WireGuard · HTTPS':tt('الإنترنت مقطوع','Internet down'),m.x,m.y+16,net?C.violet:C.rose,11,true);
+  var m=P((NODES.rt.x+NODES.oci.x)/2,0.05,1.4);label(net?'WireGuard · HTTPS':tt('الإنترنت مقطوع','Internet down'),m.x,m.y,net?C.violet:C.rose,11,true);
   var a2=P(NODES.oci.x,0.05,0),b2=P(NODES.wa.x,0.05,0);ctx.strokeStyle='rgba(148,163,184,.5)';ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(a2.x,a2.y);ctx.lineTo(b2.x,b2.y);ctx.stroke();ctx.setLineDash([]);
   var items=[];
   Object.keys(NODES).forEach(function(k){var n=NODES[k];items.push({d:P(n.x,0,n.z).d,f:function(){drawNode(n)}})});
@@ -991,7 +1000,7 @@ function frame(ts){
       stepPackets(s);stepPeople(s);
       if(!reduce){
         lastAmb+=s;lastHB+=s;
-        if(lastAmb>1.3&&packets.length<30){lastAmb=0;['cam1','cam2','cam3'].forEach(function(c,i){later(i*0.25,function(){spawn([c,'nvr','jet'],'rgba(56,189,248,.8)',3)})})}
+        if(lastAmb>1.3&&packets.length<30){lastAmb=0;CAMS.slice().sort(function(){return Math.random()-.5}).slice(0,4).forEach(function(c,i){later(i*0.25,function(){spawn([c,'nvr','jet'],'rgba(56,189,248,.8)',3)})})}
         if(lastHB>7&&net){lastHB=0;spawn(['jet','rt','oci'],C.violet,3)}
       }
     }
